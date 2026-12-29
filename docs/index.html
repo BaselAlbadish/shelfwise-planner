@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelfwise: order planner</title>
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="style.css">
+<style>
+.range { position: relative; height: 16px; min-width: 190px; } .range i { position: absolute; top: 6px; height: 4px; border-radius: 2px; background: #4a4a52; }
+.range b { position: absolute; top: 2px; width: 2px; height: 12px; background: var(--ink); } .range s { position: absolute; top: 3px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--accent); }
+.key { display: flex; flex-wrap: wrap; gap: 18px; color: var(--muted); font-size: 13px; margin: 0 0 10px; } .key span { display: inline-flex; align-items: center; gap: 7px; }
+</style>
+<main>
+  <header><img src="assets/logo.svg" alt=""><h1>Shelfwise order planner</h1></header>
+  <p class="lead">One store on a day when the order is larger than the truck. Change the truck size and compare sharing the space by profit with cutting every order equally.</p>
+  <div class="controls">
+    <label><span>Truck size: <span id="size"></span></span><input id="truck" type="range" min="30" max="130" value="100"></label>
+    <label>When the truck is full<select id="mode"><option value="price">Share space by value</option><option value="cut">Cut every order equally</option></select></label>
+  </div>
+  <div class="grid four" style="margin-bottom:18px">
+    <div class="card stat"><b id="earn"></b><span>expected profit from this delivery</span></div>
+    <div class="card stat"><b id="diff"></b><span id="diffNote"></span></div>
+    <div class="card stat"><b id="litre"></b><span>what one more litre of truck would earn</span></div>
+    <div class="card stat"><b id="full"></b><span>of the truck is used</span></div>
+  </div>
+  <div class="card">
+    <div class="key"><span><i style="width:26px;height:4px;border-radius:2px;background:#4a4a52"></i>Likely demand until the next truck, 5% to 99%</span><span><i style="width:2px;height:12px;background:var(--ink)"></i>Middle estimate</span><span><i style="width:10px;height:10px;border-radius:50%;background:var(--accent)"></i>Shelf after this order</span></div>
+    <div class="scroll"><table><thead><tr><th>Item</th><th>Demand and stock</th><th class="n">On shelf</th><th class="n">Order</th><th class="n">Profit per litre</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <button id="more" style="margin-top:14px"></button>
+  </div>
+  <footer>All 50 items of the store share the truck. Demand is simulated. <a href="https://github.com/BaselAlbadish/shelfwise-planner">Source and method</a></footer>
+</main>
+<script src="demo.js"></script>
+<script>
+const D = window.DEMO, $ = id => document.getElementById(id), Q = [0, ...D.levels, 1]; let all = false;
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+for (const d of D.items) { const r = d.ranges, n = r.length; d.pts = [Math.max(r[0] - (r[1] - r[0]) / 3, 0), ...r, 2 * r[n - 1] - r[n - 2]]; }
+const lerp = (x, xs, ys) => { if (x <= xs[0]) return ys[0]; for (let i = 1; i < xs.length; i++) if (x <= xs[i]) return xs[i] === xs[i - 1] ? ys[i] : ys[i - 1] + (x - xs[i - 1]) / (xs[i] - xs[i - 1]) * (ys[i] - ys[i - 1]); return ys[ys.length - 1]; };
+const best = (d, p) => d.margin <= p * d.litres ? 0 : Math.max(lerp(Math.min(1, Math.max(0, (d.margin - p * d.litres) / (d.margin + d.excess))), Q, d.pts) - d.stock, 0);
+const load = a => a.reduce((s, x, i) => s + x * D.items[i].litres, 0);
+const worth = (d, order) => { let v = 0; const h = .25; for (let x = d.stock + h / 2; x < d.stock + order; x += h) { const sell = 1 - lerp(x, d.pts, Q); v += h * (sell * d.margin - (1 - sell) * d.excess); } return v; };
+function plan(mode, truck) {
+  const free = D.items.map(d => best(d, 0)); let a = free, price = 0;
+  if (load(free) > truck && mode === "price") {
+    let lo = 0, hi = Math.max(...D.items.map(d => d.margin / d.litres));
+    for (let k = 0; k < 50; k++) { const m = (lo + hi) / 2; if (load(D.items.map(d => best(d, m))) > truck) lo = m; else hi = m; }
+    const less = D.items.map(d => best(d, hi)), more = D.items.map(d => best(d, lo)), part = Math.min(1, (truck - load(less)) / Math.max(load(more) - load(less), 1e-12));
+    price = hi; a = less.map((x, i) => x + part * (more[i] - x));
+  } else if (load(free) > truck) { const share = truck / load(free); a = free.map(x => x * share); price = plan("price", truck).price; }
+  const near = a.map(x => Math.floor(x + .5)); a = load(near) <= truck ? near : a.map(x => Math.floor(x + 1e-9));
+  return { a, price, value: a.reduce((s, x, i) => s + worth(D.items[i], x), 0) };
+}
+const eur = (v, n = 0) => "€" + v.toLocaleString("en", { minimumFractionDigits: n, maximumFractionDigits: n });
+function draw() {
+  const pct = +$("truck").value, truck = D.truck * pct / 100, mode = $("mode").value, p = plan(mode, truck), other = plan(mode === "price" ? "cut" : "price", truck), gap = p.value - other.value;
+  $("size").textContent = `${Math.round(truck).toLocaleString("en")} litres (${pct}%)`; $("earn").textContent = eur(p.value); $("litre").textContent = eur(p.price, 2);
+  $("diff").textContent = (gap >= 0 ? "+" : "−") + eur(Math.abs(gap)); $("diffNote").textContent = mode === "price" ? "compared with cutting equally" : "compared with sharing by value"; $("full").textContent = Math.round(100 * load(p.a) / truck) + "%";
+  const order = D.items.map((d, i) => i).sort((x, y) => D.items[y].margin / D.items[y].litres - D.items[x].margin / D.items[x].litres), shown = all ? order : order.filter((_, k) => k % 4 === 1);
+  $("rows").replaceChildren(...shown.map(i => { const d = D.items[i], tr = el("tr"), name = el("td", "", d.name), bar = el("div", "range"), top = Math.max(d.pts.at(-1), d.stock + p.a[i]) * 1.03 + .01, at = v => 100 * v / top + "%", band = el("i"), mid = el("b"), dot = el("s");
+    band.style.left = at(d.ranges[0]); band.style.width = 100 * (d.ranges.at(-1) - d.ranges[0]) / top + "%"; mid.style.left = at(d.ranges[D.levels.indexOf(.5)]); dot.style.left = at(d.stock + p.a[i]); bar.append(band, mid, dot);
+    if (d.promo) name.append(el("div", "muted", `On offer, ${Math.round(100 * d.promo)}% off`)); const cell = el("td"); cell.append(bar);
+    tr.append(name, cell, el("td", "n", d.stock), el("td", "n", p.a[i]), el("td", "n", eur(d.margin / d.litres, 2))); return tr; }));
+  $("more").textContent = all ? "Show fewer items" : `Show all ${D.items.length} items`;
+}
+$("truck").oninput = draw; $("mode").onchange = draw; $("more").onclick = () => { all = !all; draw(); }; draw();
+</script>
+</html>

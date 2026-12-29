@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 600" width="1140" height="600" role="img" aria-label="How Shelfwise turns sales into orders">
+<rect x="0" y="0" width="1140" height="600" rx="16" fill="#141417"/>
+<text x="40" y="50" font-family="Helvetica Neue, Arial, sans-serif" font-size="23" fill="#efefef" font-weight="700" text-anchor="start">How Shelfwise turns sales into orders</text>
+<text x="40" y="77" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" fill="#9c9c9c" font-weight="400" text-anchor="start">Demand on days with an empty shelf is estimated first</text>
+<rect x="40" y="130" width="220" height="122" rx="12" fill="#1d1d22" stroke="#34343c" stroke-width="1.5"/>
+<text x="58" y="158" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#e76624" font-weight="700" text-anchor="start">INPUT</text>
+<text x="58" y="181" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" fill="#efefef" font-weight="700" text-anchor="start">Sales history</text>
+<text x="58" y="203" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#9c9c9c" font-weight="400" text-anchor="start">Two years, 12 stores, 50</text>
+<text x="58" y="221" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#9c9c9c" font-weight="400" text-anchor="start">items, with the days a</text>
+<text x="58" y="239" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#9c9c9c" font-weight="400" text-anchor="start">shelf ran empty</text>
+<rect x="320" y="130" width="230" height="122" rx="12" fill="#1d1d22" stroke="#e76624" stroke-width="2"/>
+<text x="338" y="158" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#e76624" font-weight="700" text-anchor="start">1</text>
+<text x="338" y="181" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" fill="#efefef" font-weight="700" text-anchor="start">Hidden demand</text>
+<text x="338" y="203" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#9c9c9c" font-weight="400" text-anchor="start">Fills in what customers</text>
+<text x="338" y="221" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#9c9c9c" font-weight="400" text-anchor="start">would have bought on the</text>
+<text x="338" y="239" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#9c9c9c" font-weight="400" text-anchor="start">empty days</text>
+<rect x="610" y="130" width="230" height="122" rx="12" fill="#1d1d22" stroke="#34343c" stroke-width="1.5"/>
+<text x="628" y="158" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#e76624" font-weight="700" text-anchor="start">2</text>
+<text x="628" y="181" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" fill="#efefef" font-weight="700" text-anchor="start">Range forecast</text>
+<text x="628" y="203" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#9c9c9c" font-weight="400" text-anchor="start">Nine levels from 5% to 99%,</text>
+<text x="628" y="221" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#9c9c9c" font-weight="400" text-anchor="start">corrected on recent weeks</text>
+<rect x="900" y="130" width="200" height="122" rx="12" fill="#1d1d22" stroke="#34343c" stroke-width="1.5"/>
+<text x="918" y="158" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#e76624" font-weight="700" text-anchor="start">3</text>
+<text x="918" y="181" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" fill="#efefef" font-weight="700" text-anchor="start">Value of a unit</text>
+<text x="918" y="203" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#9c9c9c" font-weight="400" text-anchor="start">Margin if it sells,</text>
+<text x="918" y="221" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#9c9c9c" font-weight="400" text-anchor="start">holding and waste</text>
+<text x="918" y="239" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#9c9c9c" font-weight="400" text-anchor="start">if it does not</text>
+<rect x="610" y="360" width="490" height="150" rx="12" fill="#1d1d22" stroke="#e76624" stroke-width="2"/>
+<text x="628" y="388" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#e76624" font-weight="700" text-anchor="start">4</text>
+<text x="628" y="411" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" fill="#efefef" font-weight="700" text-anchor="start">Share the truck</text>
+<text x="628" y="433" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#9c9c9c" font-weight="400" text-anchor="start">If everything fits, each item gets its best level.</text>
+<text x="628" y="451" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#9c9c9c" font-weight="400" text-anchor="start">If not, a litre of space gets a price, raised until the load fits.</text>
+<text x="628" y="469" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#9c9c9c" font-weight="400" text-anchor="start">Items that earn little per litre give way first.</text>
+<rect x="320" y="374" width="230" height="122" rx="12" fill="#1d1d22" stroke="#34343c" stroke-width="1.5"/>
+<text x="338" y="402" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#e76624" font-weight="700" text-anchor="start">TEST</text>
+<text x="338" y="425" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" fill="#efefef" font-weight="700" text-anchor="start">Shelves</text>
+<text x="338" y="447" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#9c9c9c" font-weight="400" text-anchor="start">Simulated customers, first-in</text>
+<text x="338" y="465" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#9c9c9c" font-weight="400" text-anchor="start">first-out stock, fresh food</text>
+<text x="338" y="483" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#9c9c9c" font-weight="400" text-anchor="start">that expires</text>
+<rect x="40" y="374" width="220" height="122" rx="12" fill="#1d1d22" stroke="#34343c" stroke-width="1.5"/>
+<text x="58" y="402" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#e76624" font-weight="700" text-anchor="start">SCORE</text>
+<text x="58" y="425" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" fill="#efefef" font-weight="700" text-anchor="start">Money</text>
+<text x="58" y="447" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#9c9c9c" font-weight="400" text-anchor="start">Profit, waste and demand</text>
+<text x="58" y="465" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#9c9c9c" font-weight="400" text-anchor="start">served, against tuned</text>
+<text x="58" y="483" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" fill="#9c9c9c" font-weight="400" text-anchor="start">baselines</text>
+<path d="M260 191 L320 191" fill="none" stroke="#e76624" stroke-width="2"/>
+<polygon points="320,191 311,186 311,196" fill="#e76624"/>
+<path d="M550 191 L610 191" fill="none" stroke="#e76624" stroke-width="2"/>
+<polygon points="610,191 601,186 601,196" fill="#e76624"/>
+<path d="M840 191 L900 191" fill="none" stroke="#e76624" stroke-width="2"/>
+<polygon points="900,191 891,186 891,196" fill="#e76624"/>
+<path d="M1000 252 L1000 360" fill="none" stroke="#e76624" stroke-width="2"/>
+<polygon points="1000,360 995,351 1005,351" fill="#e76624"/>
+<path d="M610 435 L550 435" fill="none" stroke="#e76624" stroke-width="2"/>
+<polygon points="550,435 559,430 559,440" fill="#e76624"/>
+<path d="M320 435 L260 435" fill="none" stroke="#e76624" stroke-width="2"/>
+<polygon points="260,435 269,430 269,440" fill="#e76624"/>
+<path d="M435 374 L435 310 L150 310 L150 252" fill="none" stroke="#62626a" stroke-width="2"/>
+<polygon points="150,252 145,261 155,261" fill="#62626a"/>
+<text x="166" y="332" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" fill="#9c9c9c" font-weight="600" text-anchor="start">Its own orders shape the next sales history</text>
+</svg>
